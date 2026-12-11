@@ -53,7 +53,7 @@
   var GENRE_EN = { 'رعب': 'Horror', 'نوار': 'Noir', 'صامت': 'Silent', 'خيال علمي': 'Sci-Fi', 'كوميديا': 'Comedy',
     'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller', 'غربي': 'Western', 'جريمة': 'Crime' };
   var CHANNEL = 'https://www.youtube.com/@ikhtifa';
-  var VERSION = '1.1.2';
+  var VERSION = '1.1.3';
 
   var S = {
     lang: 'ar', quality: 'low', filter: 'all', q: '',
@@ -188,7 +188,8 @@
   function viewHome() {
     var list = S.cat.slice();
     var hist = S.history.map(function (h) { return S.bySlug[h.id]; }).filter(Boolean).slice(0, 10);
-    var feat = list[Math.floor(Math.random() * list.length)];
+    var top = list.slice(0, Math.min(40, list.length));
+    var feat = top[Math.floor(Math.random() * top.length)];
     topbar(brandBar('<button class="iconbtn" id="goSettings" aria-label="' + esc(t('settings')) + '">' + ICON.gear + '</button>'));
     var genres = {};
     list.forEach(function (f) { f.genres.forEach(function (g) { genres[g] = (genres[g] || 0) + 1; }); });
