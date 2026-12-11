@@ -24,7 +24,9 @@
       tryOther: 'جرّب الجودة الأخرى', openArchive: 'افتح على أرشيف الإنترنت',
       low: 'اقتصادي', high: 'عالي', langAr: 'العربية', langEn: 'English',
       version: 'الإصدار', allFilms: 'كل الأفلام', results: 'النتائج',
-      azAll: 'من أ إلى ي', more: 'شوف المزيد', letter: 'حرف', filmsInLetter: 'فيلم يبدأ بهذا الحرف'
+      azAll: 'من أ إلى ي', more: 'شوف المزيد', letter: 'حرف', filmsInLetter: 'فيلم يبدأ بهذا الحرف',
+      films: 'أفلام', series: 'مسلسلات', seriesCount: 'مسلسل', episodes: 'حلقة', episode: 'الحلقة',
+      epList: 'الحلقات', nextEp: 'الحلقة التالية', prevEp: 'الحلقة السابقة'
     },
     en: {
       app: 'Shasha', home: 'Home', search: 'Search', mylinks: 'My links', settings: 'Settings',
@@ -47,17 +49,20 @@
       tryOther: 'Try the other quality', openArchive: 'Open on Internet Archive',
       low: 'Data saver', high: 'High', langAr: 'العربية', langEn: 'English',
       version: 'Version', allFilms: 'All films', results: 'Results',
-      azAll: 'A to Z', more: 'Show more', letter: 'Letter', filmsInLetter: 'films starting with this letter'
+      azAll: 'A to Z', more: 'Show more', letter: 'Letter', filmsInLetter: 'films starting with this letter',
+      films: 'Films', series: 'Series', seriesCount: 'series', episodes: 'episodes', episode: 'Episode',
+      epList: 'Episodes', nextEp: 'Next episode', prevEp: 'Previous episode'
     }
   };
   var GENRE_EN = { 'رعب': 'Horror', 'نوار': 'Noir', 'صامت': 'Silent', 'خيال علمي': 'Sci-Fi', 'كوميديا': 'Comedy',
     'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller', 'غربي': 'Western', 'جريمة': 'Crime' };
   var CHANNEL = 'https://www.youtube.com/@ikhtifa';
-  var VERSION = '1.1.4';
+  var VERSION = '1.2.0';
 
   var S = {
     lang: 'ar', quality: 'low', filter: 'all', q: '',
-    cat: null, bySlug: {}, history: [], links: [], installEvt: null
+    cat: null, bySlug: {}, history: [], links: [], installEvt: null,
+    mode: 'films', series: [], serBySlug: {}, sf: 'all'
   };
 
   function ls(k, v) {
@@ -70,10 +75,11 @@
     var p = ls('shasha.prefs') || {};
     S.lang = p.lang === 'en' ? 'en' : 'ar';
     S.quality = p.quality === 'high' ? 'high' : 'low';
+    S.mode = p.mode === 'series' ? 'series' : 'films';
     S.history = ls('shasha.history') || [];
     S.links = ls('shasha.links') || [];
   }
-  function savePrefs() { ls('shasha.prefs', { lang: S.lang, quality: S.quality }); }
+  function savePrefs() { ls('shasha.prefs', { lang: S.lang, quality: S.quality, mode: S.mode }); }
   function t(k) { return (I18N[S.lang] && I18N[S.lang][k]) || I18N.ar[k] || k; }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -146,14 +152,15 @@
     'رسوم متحركة': '#b0631f', 'إثارة': '#8a3556', 'غربي': '#8a5a38', 'جريمة': '#556070' };
   var LETTERS = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
   var HOME_LIMIT = 60, PAGE = 48;
-  function idxLetter(f) {
-    var s = (title(f) || '').trim();
+  function idxOf(str) {
+    var s = (str || '').trim();
     if (/^[A-Za-z0-9]/.test(s)) return 'EN';
     s = s.replace(/^ال/, '');
     var ch = s.charAt(0);
     var m = { '\u0623': '\u0627', '\u0625': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627', '\u0629': '\u062a', '\u0649': '\u064a' };
     return m[ch] || ch;
   }
+  function idxLetter(f) { return idxOf(title(f)); }
   function letterCounts() {
     var c = {};
     S.cat.forEach(function (f) { var L = idxLetter(f); c[L] = (c[L] || 0) + 1; });
@@ -185,7 +192,52 @@
       '</a>';
   }
 
+  function modeSwitch() {
+    return '<div class="seg modeseg" style="margin-top:10px">' +
+      '<button data-mode="films" aria-pressed="' + (S.mode === 'films') + '">' + esc(t('films')) + '</button>' +
+      '<button data-mode="series" aria-pressed="' + (S.mode === 'series') + '">' + esc(t('series')) + '</button></div>';
+  }
+  function wireMode() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+      b.onclick = function () { S.mode = b.getAttribute('data-mode'); savePrefs(); route(); window.scrollTo(0, 0); };
+    });
+  }
+
+  function seriesCard(s) {
+    var acc = ACCENT[s.g] || '#3a4756';
+    var nm = S.lang === 'en' ? s.en : s.ar;
+    return '<a class="card" href="#/s/' + s.slug + '">' +
+      '<div class="thumb"><div class="cp" style="--acc:' + acc + '">' +
+      '<span class="cp-g">' + esc(genreName(s.g)) + '</span>' +
+      '<span class="cp-t">' + esc(nm) + '</span>' +
+      '<span class="cp-y">' + s.n + ' ' + esc(t('episodes')) + '</span></div></div>' +
+      '<div class="meta"><div class="t">' + esc(nm) + '</div><div class="y"><span>' + s.n + ' ' + esc(t('episodes')) + '</span></div></div></a>';
+  }
+
+  function viewSeriesHome() {
+    topbar(brandBar('<button class="iconbtn" id="goSettings" aria-label="' + esc(t('settings')) + '">' + ICON.gear + '</button>'));
+    var list = S.series.slice();
+    var counts = {};
+    list.forEach(function (x) { var L = idxOf(S.lang === 'en' ? x.en : x.ar); counts[L] = (counts[L] || 0) + 1; });
+    var letters = LETTERS.split('').filter(function (c) { return counts[c]; });
+    var strip = '<div class="azbar"><button class="azbtn" data-sf="all" aria-pressed="' + (S.sf === 'all') + '">' + esc(t('all')) + '</button>';
+    letters.forEach(function (c) { strip += '<button class="azl" data-sf="' + esc(c) + '" aria-pressed="' + (S.sf === c) + '">' + esc(c) + '</button>'; });
+    strip += '</div>';
+    var shown = S.sf === 'all' ? list : list.filter(function (x) { return idxOf(S.lang === 'en' ? x.en : x.ar) === S.sf; });
+    var totalEps = list.reduce(function (a, x) { return a + x.n; }, 0);
+    var html = modeSwitch() + strip +
+      '<div class="section"><div class="section-head"><h2>' + esc(t('series')) + '</h2><span class="count">' + shown.length + ' ' + esc(t('seriesCount')) + ' · ' + totalEps + ' ' + esc(t('episodes')) + '</span></div><div class="grid">' + shown.map(seriesCard).join('') + '</div></div>';
+    document.getElementById('view').innerHTML = html;
+    renderTabs('home');
+    wireMode();
+    document.getElementById('goSettings').onclick = function () { location.hash = '#/settings'; };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sf]'), function (b) {
+      b.onclick = function () { S.sf = b.getAttribute('data-sf'); viewSeriesHome(); };
+    });
+  }
+
   function viewHome() {
+    if (S.mode === 'series') return viewSeriesHome();
     var list = S.cat.slice();
     var hist = S.history.map(function (h) { return S.bySlug[h.id]; }).filter(Boolean).slice(0, 10);
     var top = list.slice(0, Math.min(40, list.length));
@@ -199,7 +251,7 @@
       }));
     var filtered = S.filter === 'all' ? list : list.filter(function (f) { return f.genres.indexOf(S.filter) >= 0; });
     filtered.sort(function (a, b) { return (b.hot || 0) - (a.hot || 0) || (b.dl || 0) - (a.dl || 0); });
-    var html = '';
+    var html = modeSwitch();
     html += '<div class="hero">' + (poster(feat) ? '<img class="bg" src="' + poster(feat) + '" alt="">' : '') +
       '<div class="veil"></div><div class="inner"><div class="kicker">' + esc(t('featured')) + '</div>' +
       '<h1>' + esc(title(feat)) + '</h1><div class="sub"><span>' + feat.year + '</span><span class="dot">·</span><span>' + feat.runtime + ' ' + esc(t('min')) + '</span><span class="dot">·</span><span>' + esc(feat.genres.map(genreName).join(' · ')) + '</span></div>' +
@@ -223,6 +275,7 @@
       '<span style="margin-inline-start:auto;color:var(--gold);width:18px">' + ICON.ext + '</span></a></div>';
     document.getElementById('view').innerHTML = html;
     renderTabs('home');
+    wireMode();
     document.getElementById('goSettings').onclick = function () { location.hash = '#/settings'; };
     document.getElementById('chips').addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
@@ -251,9 +304,13 @@
         return !q || (f.ar + ' ' + f.en + ' ' + f.year + ' ' + f.genres.join(' ') + ' ' + (f.synEn || '')).toLowerCase().indexOf(q) >= 0;
       });
       list.sort(function (a, b) { return b.year - a.year; });
-      document.getElementById('results').innerHTML = list.length
-        ? '<div class="section"><div class="section-head"><h2>' + esc(t('results')) + '</h2><span class="count">' + list.length + ' ' + esc(t('films')) + '</span></div><div class="grid">' + list.map(card).join('') + '</div></div>'
-        : '<div class="empty"><div class="big">🔍</div>' + esc(t('noResults')) + '</div>';
+      var sers = S.series.filter(function (x) {
+        return !q || ((x.ar || '') + ' ' + x.en + ' ' + x.g).toLowerCase().indexOf(q) >= 0;
+      });
+      var out = '';
+      if (sers.length) out += '<div class="section"><div class="section-head"><h2>' + esc(t('series')) + '</h2><span class="count">' + sers.length + ' ' + esc(t('seriesCount')) + '</span></div><div class="grid">' + sers.slice(0, 12).map(seriesCard).join('') + '</div></div>';
+      if (list.length) out += '<div class="section"><div class="section-head"><h2>' + esc(t('films')) + '</h2><span class="count">' + list.length + ' ' + esc(t('films')) + '</span></div><div class="grid">' + list.slice(0, 60).map(card).join('') + '</div></div>';
+      document.getElementById('results').innerHTML = out || ('<div class="empty"><div class="big">🔍</div>' + esc(t('noResults')) + '</div>');
     }
     inp.addEventListener('input', paint);
     paint();
@@ -468,6 +525,69 @@
     paint();
   }
 
+
+  function viewSeries(slug) {
+    var x = S.serBySlug[slug];
+    if (!x) { location.hash = '#/'; return; }
+    var nm = S.lang === 'en' ? x.en : x.ar;
+    topbar(backBar(t('series')));
+    var acc = ACCENT[x.g] || '#3a4756';
+    var html = '<div class="detail-hero"><div class="veil" style="background:linear-gradient(180deg,rgba(10,13,18,.35),rgba(10,13,18,.9) 72%,var(--bg))"></div>' +
+      '<div class="row"><div class="poster" style="position:relative"><div class="cp" style="--acc:' + acc + '"><span class="cp-g">' + esc(genreName(x.g)) + '</span><span class="cp-t">' + esc(nm) + '</span><span class="cp-y">' + x.n + ' ' + esc(t('episodes')) + '</span></div></div>' +
+      '<div style="min-width:0"><h1>' + esc(nm) + '</h1><div class="en">' + esc(S.lang === 'en' ? x.ar : x.en) + '</div>' +
+      '<div class="facts"><span class="pill">' + esc(genreName(x.g)) + '</span><span class="pill">' + x.n + ' ' + esc(t('episodes')) + '</span></div></div></div></div>';
+    html += '<div class="detail-body"><div class="section-head"><h2>' + esc(t('epList')) + '</h2><span class="count">' + x.n + '</span></div><div class="rows" id="eplist"></div><button class="btn ghost block" id="moreEp" style="margin-top:12px"></button></div>';
+    document.getElementById('view').innerHTML = html;
+    renderTabs('home');
+    wireBack();
+    var shown = 20, box = document.getElementById('eplist'), btn = document.getElementById('moreEp');
+    function paint() {
+      box.innerHTML = x.eps.slice(0, shown).map(function (e) {
+        return '<a class="rowi" href="#/e/' + x.slug + '/' + e.n + '"><span style="color:var(--muted2);font-weight:800;min-width:26px">' + e.n + '</span>' +
+          '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(e.t || (t('episode') + ' ' + e.n)) + '</span>' +
+          '<span style="color:var(--muted2);font-size:12px">' + e.r + ' ' + esc(t('min')) + '</span>' + ICON.play + '</a>';
+      }).join('');
+      if (x.n > shown) { btn.style.display = ''; btn.textContent = t('more') + ' (' + (x.n - shown) + ')'; } else btn.style.display = 'none';
+    }
+    btn.onclick = function () { shown += 30; paint(); };
+    paint();
+  }
+
+  function viewEpisode(slug, n) {
+    var x = S.serBySlug[slug];
+    if (!x) { location.hash = '#/'; return; }
+    var e = x.eps.filter(function (q) { return String(q.n) === String(n); })[0] || x.eps[0];
+    var nm = S.lang === 'en' ? x.en : x.ar;
+    var key = x.slug + '-' + e.n;
+    topbar(backBar(nm + ' · ' + t('episode') + ' ' + e.n));
+    document.getElementById('view').innerHTML =
+      '<div class="player"><div class="videobox" style="background-image:none"><video id="v" controls playsinline preload="metadata" src="' + esc(e.u) + '"></video>' +
+      '<button class="bigplay" id="bigplay" aria-label="' + esc(t('watchNow')) + '">' + ICON.play + '</button></div>' +
+      '<div class="ptitle"><div class="t">' + esc(nm) + ' · ' + e.n + '</div></div></div>' +
+      '<div id="resumeBar"></div>' +
+      '<div class="pinfo">' + esc(e.t || '') + ' · ' + e.r + ' ' + esc(t('min')) + '<br><span style="color:var(--muted2)">' + esc(t('archive')) + '</span></div>' +
+      '<div class="set-group"><div class="seg" style="padding:12px 14px">' +
+      (e.n > 1 ? '<a class="btn ghost" href="#/e/' + x.slug + '/' + (e.n - 1) + '">' + esc(t('prevEp')) + '</a>' : '') +
+      (e.n < x.n ? '<a class="btn primary" href="#/e/' + x.slug + '/' + (e.n + 1) + '">' + esc(t('nextEp')) + '</a>' : '') +
+      '</div></div>';
+    renderTabs('home');
+    wireBack();
+    var v = document.getElementById('v'), bp = document.getElementById('bigplay');
+    var saved = getPos(key), last = 0;
+    if (bp) { bp.onclick = function () { v.play().catch(function () { }); }; v.addEventListener('play', function () { bp.classList.add('gone'); }); }
+    v.addEventListener('loadedmetadata', function () {
+      if (saved && saved.t > 20 && (!saved.d || saved.t < saved.d - 30)) {
+        document.getElementById('resumeBar').innerHTML = '<div class="resume"><span>' + esc(t('resumeQ')) + '</span><span class="spacer"></span><button class="btn primary" id="doResume">' + esc(t('resume')) + ' ' + fmtTime(saved.t) + '</button></div>';
+        document.getElementById('doResume').onclick = function () { v.currentTime = saved.t; v.play().catch(function () { }); document.getElementById('resumeBar').innerHTML = ''; };
+      }
+    });
+    v.addEventListener('timeupdate', function () { var now = Date.now(); if (now - last > 5000 && v.duration) { last = now; setPos(key, v.currentTime, v.duration); } });
+    v.addEventListener('ended', function () { clearPos(key); });
+    v.addEventListener('error', function () {
+      document.getElementById('resumeBar').innerHTML = '<div class="resume" style="border-color:rgba(216,83,79,.5);background:rgba(216,83,79,.12);color:#ffc9c7"><span>' + esc(t('playError')) + '</span></div>';
+    });
+  }
+
   function route() {
     var h = location.hash.replace(/^#/, '') || '/';
     var parts = h.split('/').filter(Boolean);
@@ -477,6 +597,8 @@
     if (parts[0] === 'p' && parts[1]) return viewPlayer(parts[1]);
     if (parts[0] === 'l' && parts[1]) return viewUserLink(parts[1]);
     if (parts[0] === 'az') return viewAZ();
+    if (parts[0] === 's' && parts[1]) return viewSeries(parts[1]);
+    if (parts[0] === 'e' && parts[1] && parts[2]) return viewEpisode(parts[1], parts[2]);
     if (parts[0] === 'a' && parts[1]) return viewLetter(decodeURIComponent(parts[1]));
     if (parts[0] === 'settings') return viewSettings();
     if (parts[0] === 'links') return viewLinks();
@@ -492,6 +614,10 @@
     fetch('catalog.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (data) {
       S.cat = data;
       data.forEach(function (f) { S.bySlug[f.slug] = f; });
+      return fetch('series.json?v=' + VERSION).then(function (r) { return r.json(); }).catch(function () { return []; });
+    }).then(function (ser) {
+      S.series = ser || [];
+      S.series.forEach(function (x) { S.serBySlug[x.slug] = x; });
       route();
     }).catch(function () {
       document.getElementById('view').innerHTML = '<div class="empty"><div class="big">⚠️</div>' + esc(t('offline')) + '</div>';
