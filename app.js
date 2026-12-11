@@ -246,8 +246,8 @@
     var other = f.variants.length > 1 ? (S.quality === 'high' ? f.variants[0] : f.variants[f.variants.length - 1]) : null;
     topbar(backBar(title(f)));
     document.getElementById('view').innerHTML =
-      '<div class="player"><video id="v" controls playsinline preload="metadata" poster="' + poster(f) + '" src="' + v.url + '"></video>' +
-      '<button class="bigplay" id="bigplay" aria-label="' + esc(t('watchNow')) + '">' + ICON.play + '</button>' +
+      '<div class="player"><div class="videobox" style="background-image:url(\'' + poster(f) + '\')"><video id="v" controls playsinline preload="metadata" src="' + v.url + '"></video>' +
+      '<button class="bigplay" id="bigplay" aria-label="' + esc(t('watchNow')) + '">' + ICON.play + '</button></div>' +
       '<div class="ptitle"><div class="t">' + esc(title(f)) + '</div><a class="iconbtn" href="' + f.itemUrl + '" target="_blank" rel="noopener" aria-label="' + esc(t('openArchive')) + '">' + ICON.ext + '</a></div></div>' +
       '<div id="resumeBar"></div>' +
       '<div class="pinfo">' + esc(title(f)) + ' · ' + f.year + ' · ' + f.runtime + ' ' + esc(t('min')) + ' · ' + esc(v.label === 'عالي' ? t('high') : t('low')) +
