@@ -1,0 +1,25 @@
+{
+  "name": "شاشة — أفلام مجانية",
+  "short_name": "شاشة",
+  "description": "مكتبة أفلام كلاسيكية مجانية قانونياً، تشتغل بلا اشتراك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0a0d12",
+  "theme_color": "#0a0d12",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "بحث", "short_name": "بحث", "url": "./#/search", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "روابطي", "short_name": "روابطي", "url": "./#/links", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

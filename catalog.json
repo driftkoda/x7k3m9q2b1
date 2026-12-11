@@ -1,0 +1,839 @@
+[
+ {
+  "slug": "jekyll-and-hyde",
+  "ar": "الدكتور جيكل والسيد هايد",
+  "en": "Dr. Jekyll and Mr. Hyde",
+  "year": 1920,
+  "genres": [
+   "رعب",
+   "صامت"
+  ],
+  "syn": "طبيب يجرّب عقاراً يحوّله إلى شخصية شريرة تخرج عن إرادته. دور جون باريمور الشهير في اقتباس رواية ستيفنسون.",
+  "runtime": 82,
+  "archiveId": "DrJekyllandMrHyde",
+  "itemUrl": "https://archive.org/details/DrJekyllandMrHyde",
+  "poster": "posters/jekyll-and-hyde.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 357362051,
+    "url": "https://archive.org/download/DrJekyllandMrHyde/DrJekyllandMrHyde_512kb.mp4"
+   }
+  ],
+  "synEn": "A doctor tests a drug that turns him into a vicious second self. John Barrymore's famous take on Stevenson's story."
+ },
+ {
+  "slug": "the-golem",
+  "ar": "الغوليم",
+  "en": "The Golem",
+  "year": 1920,
+  "genres": [
+   "رعب",
+   "صامت"
+  ],
+  "syn": "مخلوق من طين يُستدعى لحماية اليهود في براغ، ثم يخرج عن السيطرة. رعب ألماني صامت من كلاسيكيات 1920.",
+  "runtime": 101,
+  "archiveId": "TheGolem_893",
+  "itemUrl": "https://archive.org/details/TheGolem_893",
+  "poster": "posters/the-golem.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 441886671,
+    "url": "https://archive.org/download/TheGolem_893/TheGolem_512kb.mp4"
+   }
+  ],
+  "synEn": "A creature of clay is summoned to protect the Jews of Prague and then runs out of control. A German silent horror classic of 1920."
+ },
+ {
+  "slug": "caligari",
+  "ar": "خزانة الدكتور كاليغاري",
+  "en": "The Cabinet of Dr. Caligari",
+  "year": 1920,
+  "genres": [
+   "رعب",
+   "صامت"
+  ],
+  "syn": "طبيب غامض يستعرض رجلاً نائماً يتنبأ بالموت، وتتوالى جرائم القتل في بلدة ألمانية. أيقونة التعبيرية الألمانية وأحد أهم أفلام الرعب في التاريخ.",
+  "runtime": 51,
+  "archiveId": "DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+  "itemUrl": "https://archive.org/details/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+  "poster": "posters/caligari.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 222148532,
+    "url": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4"
+   }
+  ],
+  "synEn": "A mysterious doctor exhibits a sleepwalker who predicts deaths, and murders follow. The landmark of German Expressionist horror."
+ },
+ {
+  "slug": "mark-of-zorro",
+  "ar": "علامة زورو",
+  "en": "The Mark of Zorro",
+  "year": 1920,
+  "genres": [
+   "مغامرة",
+   "صامت"
+  ],
+  "syn": "ابن مزارع يتقمّص شخصية المدلل الضعيف نهاراً ويقاوم ظلم الحاكم ليلاً. أول أفلام زورو مع دوغلاس فيربانكس.",
+  "runtime": 107,
+  "archiveId": "vidzo",
+  "itemUrl": "https://archive.org/details/vidzo",
+  "poster": "posters/mark-of-zorro.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 964602910,
+    "url": "https://archive.org/download/vidzo/The-Mark-of-Zorro-v2.mp4"
+   }
+  ],
+  "synEn": "A landowner's son plays the fop by day and fights a cruel governor by night. The first Zorro film, with Douglas Fairbanks."
+ },
+ {
+  "slug": "nosferatu",
+  "ar": "نوسفيراتو",
+  "en": "Nosferatu",
+  "year": 1922,
+  "genres": [
+   "رعب",
+   "صامت"
+  ],
+  "syn": "مصاص دماء يقيم في قلعة منعزلة ويجلب معه الطاعون إلى مدينة ألمانية، بينما تحاول امرأة شابة إنقاذ زوجها منه. أول اقتباس سينمائي لرواية دراكولا، وأشهر فيلم رعب صامت.",
+  "runtime": 93,
+  "archiveId": "Nosferatu_most_complete_version_93_mins.",
+  "itemUrl": "https://archive.org/details/Nosferatu_most_complete_version_93_mins.",
+  "poster": "posters/nosferatu.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 395416378,
+    "url": "https://archive.org/download/Nosferatu_most_complete_version_93_mins./Nosferatu_1922_Symphony_of_Horror_512kb.mp4"
+   }
+  ],
+  "synEn": "A vampire settles in a lonely castle and brings plague to a German town while a young woman tries to save her husband. The first Dracula film on screen."
+ },
+ {
+  "slug": "hunchback",
+  "ar": "أحدب نوتردام",
+  "en": "The Hunchback of Notre Dame",
+  "year": 1923,
+  "genres": [
+   "دراما",
+   "صامت"
+  ],
+  "syn": "جرس الكاتدرائية المشوّه يحمي فتاة من حكم ظالم في باريس القرن الخامس عشر. أول أدوار لون شانس الكبيرة.",
+  "runtime": 101,
+  "archiveId": "The_Hunchback_of_Notre_Dame",
+  "itemUrl": "https://archive.org/details/The_Hunchback_of_Notre_Dame",
+  "poster": "posters/hunchback.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 439361029,
+    "url": "https://archive.org/download/The_Hunchback_of_Notre_Dame/The_Hunchback_of_Notre_Dame_512kb.mp4"
+   }
+  ],
+  "synEn": "The misshapen bell ringer of Notre-Dame protects a young woman from a cruel judge in fifteenth-century Paris. The role that made Lon Chaney a star."
+ },
+ {
+  "slug": "sherlock-jr",
+  "ar": "شيرلوك جونيور",
+  "en": "Sherlock Jr.",
+  "year": 1924,
+  "genres": [
+   "كوميديا",
+   "صامت"
+  ],
+  "syn": "عامل سينما يحلم بأن يصبح محققاً، فيدخل داخل الشاشة ويعيش التحقيق. من أجرأ أفلام باستر كيتون في الحيل البصرية.",
+  "runtime": 44,
+  "archiveId": "MyMovie_20190318",
+  "itemUrl": "https://archive.org/details/MyMovie_20190318",
+  "poster": "posters/sherlock-jr.jpg",
+  "posterDims": [
+   180,
+   135
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 627165683,
+    "url": "https://archive.org/download/MyMovie_20190318/My%20Movie.mp4"
+   }
+  ],
+  "synEn": "A cinema projectionist dreams of being a detective and walks into the screen to solve the case. One of Keaton's boldest films for visual tricks."
+ },
+ {
+  "slug": "potemkin",
+  "ar": "المدرعة بوتمكين",
+  "en": "Battleship Potemkin",
+  "year": 1925,
+  "genres": [
+   "دراما",
+   "صامت"
+  ],
+  "syn": "بحّارة يثورون على ضباط سفينة حربية بسبب لحم فاسد، فيشتعل تمرد في ميناء أوديسا. فيلم سيرغي آيزنشتاين ومشهد السلالم الشهير.",
+  "runtime": 73,
+  "archiveId": "BattleshipPotemkin",
+  "itemUrl": "https://archive.org/details/BattleshipPotemkin",
+  "poster": "posters/potemkin.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 317355846,
+    "url": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4"
+   }
+  ],
+  "synEn": "Sailors mutiny over rotten meat on a warship and the revolt spreads to the port of Odessa. Eisenstein's film and its famous steps sequence."
+ },
+ {
+  "slug": "phantom-of-the-opera",
+  "ar": "شبح الأوبرا",
+  "en": "The Phantom of the Opera",
+  "year": 1925,
+  "genres": [
+   "رعب",
+   "صامت"
+  ],
+  "syn": "شبح مشوّه يسكن تحت دار أوبرا باريس ويخطف مغنية شابة ليعلّمها الغناء. الدور الذي جعل لون شانس أسطورة رعب.",
+  "runtime": 106,
+  "archiveId": "ThePhantomoftheOpera",
+  "itemUrl": "https://archive.org/details/ThePhantomoftheOpera",
+  "poster": "posters/phantom-of-the-opera.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 463554725,
+    "url": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4"
+   }
+  ],
+  "synEn": "A disfigured phantom haunts the cellars of the Paris Opera and takes a young singer to teach her. Lon Chaney's most famous horror role."
+ },
+ {
+  "slug": "the-general",
+  "ar": "الجنرال",
+  "en": "The General",
+  "year": 1926,
+  "genres": [
+   "كوميديا",
+   "صامت"
+  ],
+  "syn": "سائق قطار يحاول إنقاذ حبيبته وقطاره من جاسوسين خلال الحرب الأهلية الأمريكية. كوميديا الحركة الأشهر لباستر كيتون.",
+  "runtime": 79,
+  "archiveId": "The_General_Buster_Keaton",
+  "itemUrl": "https://archive.org/details/The_General_Buster_Keaton",
+  "poster": "posters/the-general.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 302790246,
+    "url": "https://archive.org/download/The_General_Buster_Keaton/The_General_512kb.mp4"
+   }
+  ],
+  "synEn": "A train engineer chases his stolen locomotive and the woman he loves through the American Civil War. Buster Keaton's best-loved action comedy."
+ },
+ {
+  "slug": "metropolis",
+  "ar": "متروبوليس",
+  "en": "Metropolis",
+  "year": 1927,
+  "genres": [
+   "خيال علمي",
+   "صامت"
+  ],
+  "syn": "مدينة مستقبلية منقسمة بين طبقة تعيش في الأعالي وطبقة تشغّل الآلات في الأعماق، وابن الحاكم يحاول إصلاح ما أفسده أبوه. أشهر أفلام الخيال العلمي الصامتة.",
+  "runtime": 119,
+  "archiveId": "Metropolis1927EnglishVersion",
+  "itemUrl": "https://archive.org/details/Metropolis1927EnglishVersion",
+  "poster": "posters/metropolis.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 737006464,
+    "url": "https://archive.org/download/Metropolis1927EnglishVersion/Metropolis_1927_English_Version.mp4"
+   }
+  ],
+  "synEn": "A future city split between a class living high above and workers tending the machines below, and the ruler's son tries to undo his father's order. The most famous silent science-fiction film."
+ },
+ {
+  "slug": "man-with-a-movie-camera",
+  "ar": "رجل يحمل كاميرا",
+  "en": "Man with a Movie Camera",
+  "year": 1929,
+  "genres": [
+   "وثائقي",
+   "صامت"
+  ],
+  "syn": "يوم في حياة مدينة سوفيتية، مصوَّراً بأسلوب تجريبي يخلط الشوارع بالكاميرا نفسها. تحفة دزيغا فيرتوف.",
+  "runtime": 67,
+  "archiveId": "ChelovekskinoapparatomManWithAMovieCamera",
+  "itemUrl": "https://archive.org/details/ChelovekskinoapparatomManWithAMovieCamera",
+  "poster": "posters/man-with-a-movie-camera.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 257515942,
+    "url": "https://archive.org/download/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom_512kb.mp4"
+   }
+  ],
+  "synEn": "A day in a Soviet city, filmed in an experimental style that folds the camera itself into the streets. Dziga Vertov's documentary landmark."
+ },
+ {
+  "slug": "gullivers-travels",
+  "ar": "رحلات جاليفر",
+  "en": "Gulliver's Travels",
+  "year": 1939,
+  "genres": [
+   "رسوم متحركة"
+  ],
+  "syn": "بحّار يصل إلى أرض الأقزام ويجد نفسه عملاقاً بينهم. أول فيلم رسوم متحركة طويل من إنتاج استوديوهات فليشر.",
+  "runtime": 73,
+  "archiveId": "gullivers_travels1939",
+  "itemUrl": "https://archive.org/details/gullivers_travels1939",
+  "poster": "posters/gullivers-travels.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 316765284,
+    "url": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939_512kb.mp4"
+   }
+  ],
+  "synEn": "A sailor lands among tiny people and finds himself a giant. The first feature-length animated film from the Fleischer studio."
+ },
+ {
+  "slug": "his-girl-friday",
+  "ar": "فتاته يوم الجمعة",
+  "en": "His Girl Friday",
+  "year": 1940,
+  "genres": [
+   "كوميديا"
+  ],
+  "syn": "محررة صحفية تريد ترك العمل والزواج، لكن رئيسها وزوجها السابق يفعل المستحيل ليبقيها. من أسرع أفلام الكوميديا حواراً.",
+  "runtime": 92,
+  "archiveId": "his_girl_friday",
+  "itemUrl": "https://archive.org/details/his_girl_friday",
+  "poster": "posters/his-girl-friday.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 401207987,
+    "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4"
+   }
+  ],
+  "synEn": "A star reporter wants to quit the paper and marry, and her editor, who is also her ex-husband, will do anything to keep her. One of the fastest-talking comedies ever made."
+ },
+ {
+  "slug": "meet-john-doe",
+  "ar": "تعرّف على جون دو",
+  "en": "Meet John Doe",
+  "year": 1941,
+  "genres": [
+   "دراما"
+  ],
+  "syn": "صحفية تختلق شخصية رجل شريف لتنقذ عملها، فيظهر رجل حقيقي يتبنّى الشخصية ويصبح حديث البلد. دراما من إخراج فرانك كابرا.",
+  "runtime": 123,
+  "archiveId": "meet_john_doe",
+  "itemUrl": "https://archive.org/details/meet_john_doe",
+  "poster": "posters/meet-john-doe.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 535442863,
+    "url": "https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4"
+   }
+  ],
+  "synEn": "A reporter invents a good-hearted everyman to save her job, and a real man turns up to play him and becomes a national story. Frank Capra's drama."
+ },
+ {
+  "slug": "scarlet-street",
+  "ar": "الشارع القرمزي",
+  "en": "Scarlet Street",
+  "year": 1945,
+  "genres": [
+   "نوار"
+  ],
+  "syn": "موظف بنك خجول يقع في حب امرأة تستغله مع عشيقها، فينتهي الأمر إلى جريمة. نوار من إخراج فريتز لانغ.",
+  "runtime": 101,
+  "archiveId": "ScarletStreet",
+  "itemUrl": "https://archive.org/details/ScarletStreet",
+  "poster": "posters/scarlet-street.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 441562845,
+    "url": "https://archive.org/download/ScarletStreet/Scarlet_Street_512kb.mp4"
+   }
+  ],
+  "synEn": "A shy bank clerk falls for a woman who is using him with her boyfriend, and it ends in murder. A Fritz Lang noir."
+ },
+ {
+  "slug": "detour",
+  "ar": "منعطف",
+  "en": "Detour",
+  "year": 1945,
+  "genres": [
+   "نوار"
+  ],
+  "syn": "عازف بيانو مفلس يجد نفسه في سيارة رجل ميت ويحمل هويته. نوار بميزانية صغيرة صار من كلاسيكيات النوع.",
+  "runtime": 68,
+  "archiveId": "Detour",
+  "itemUrl": "https://archive.org/details/Detour",
+  "poster": "posters/detour.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 294622587,
+    "url": "https://archive.org/download/Detour/Detour_512kb.mp4"
+   }
+  ],
+  "synEn": "A broke piano player ends up in a dead man's car carrying the dead man's identity. A poverty-row noir that became a genre classic."
+ },
+ {
+  "slug": "the-stranger",
+  "ar": "الغريب",
+  "en": "The Stranger",
+  "year": 1946,
+  "genres": [
+   "نوار",
+   "إثارة"
+  ],
+  "syn": "محقق في جرائم الحرب يطارد نازياً هارباً اختبأ في بلدة أمريكية صغيرة. أول فيلم أخرجه أورسون ويلز بعد مواطن كين.",
+  "runtime": 91,
+  "archiveId": "TheStranger_0",
+  "itemUrl": "https://archive.org/details/TheStranger_0",
+  "poster": "posters/the-stranger.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 397241981,
+    "url": "https://archive.org/download/TheStranger_0/The_Stranger_512kb.mp4"
+   }
+  ],
+  "synEn": "A war-crimes investigator hunts a Nazi fugitive hiding in a small American town. Orson Welles' first film after Citizen Kane."
+ },
+ {
+  "slug": "doa",
+  "ar": "ميت عند الوصول",
+  "en": "D.O.A.",
+  "year": 1949,
+  "genres": [
+   "نوار"
+  ],
+  "syn": "رجل يعرف أنه سُمّم ولا يعرف من فعلها ولا لماذا، فيبدأ سباقاً مع الموت ليعرف القاتل.",
+  "runtime": 83,
+  "archiveId": "doa_ipod",
+  "itemUrl": "https://archive.org/details/doa_ipod",
+  "poster": "posters/doa.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 352876949,
+    "url": "https://archive.org/download/doa_ipod/doa_512kb.mp4"
+   }
+  ],
+  "synEn": "A man learns he has been poisoned and has no idea by whom or why, so he races his own death to find the killer."
+ },
+ {
+  "slug": "kansas-city-confidential",
+  "ar": "سر مدينة كانساس",
+  "en": "Kansas City Confidential",
+  "year": 1952,
+  "genres": [
+   "نوار"
+  ],
+  "syn": "لص محترف يجمع ثلاثة رجال لسرقة مصفحة أموال، ثم يختفون جميعاً بأقنعة. نوار كلاسيكي عن الشك والانتقام.",
+  "runtime": 99,
+  "archiveId": "kansascityconfidencial",
+  "itemUrl": "https://archive.org/details/kansascityconfidencial",
+  "poster": "posters/kansas-city-confidential.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 429074409,
+    "url": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4"
+   }
+  ],
+  "synEn": "A master thief gathers three men for an armoured-car robbery, and none of them knows the others. A classic noir of suspicion and revenge."
+ },
+ {
+  "slug": "the-hitch-hiker",
+  "ar": "المسافر المجهول",
+  "en": "The Hitch-Hiker",
+  "year": 1953,
+  "genres": [
+   "نوار",
+   "إثارة"
+  ],
+  "syn": "صديقان في رحلة صيد يقلّان مسافراً يتبيّن أنه قاتل مختل يوجّههما بمسدس. نوار من إخراج إيدا لوبينو.",
+  "runtime": 71,
+  "archiveId": "Hitch_Hiker",
+  "itemUrl": "https://archive.org/details/Hitch_Hiker",
+  "poster": "posters/the-hitch-hiker.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 306247334,
+    "url": "https://archive.org/download/Hitch_Hiker/Hitch-Hiker_512kb.mp4"
+   }
+  ],
+  "synEn": "Two friends on a fishing trip pick up a hitchhiker who turns out to be a killer holding them at gunpoint. A noir directed by Ida Lupino."
+ },
+ {
+  "slug": "beat-the-devil",
+  "ar": "اهزم الشيطان",
+  "en": "Beat the Devil",
+  "year": 1953,
+  "genres": [
+   "كوميديا",
+   "مغامرة"
+  ],
+  "syn": "مجموعة مغامرين في إيطاليا تتسابق على منجم يورانيوم في إفريقيا. كوميديا ساخرة كتبها ترومان كابوتي وأخرجها جون هيوستن.",
+  "runtime": 89,
+  "archiveId": "BeatTheDevil1953",
+  "itemUrl": "https://archive.org/details/BeatTheDevil1953",
+  "poster": "posters/beat-the-devil.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 386046619,
+    "url": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954_512kb.mp4"
+   }
+  ],
+  "synEn": "A group of adventurers in Italy race for a uranium mine in Africa. A wry comedy written by Truman Capote and directed by John Huston."
+ },
+ {
+  "slug": "suddenly",
+  "ar": "فجأة",
+  "en": "Suddenly",
+  "year": 1954,
+  "genres": [
+   "نوار",
+   "إثارة"
+  ],
+  "syn": "ثلاثة قناصة يحتلون بيت عائلة في بلدة صغيرة لتنفيذ عملية اغتيال الرئيس. إثارة في مكان واحد وزمن واحد.",
+  "runtime": 76,
+  "archiveId": "suddenly",
+  "itemUrl": "https://archive.org/details/suddenly",
+  "poster": "posters/suddenly.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 330518704,
+    "url": "https://archive.org/download/suddenly/suddenly_512kb.mp4"
+   }
+  ],
+  "synEn": "Three gunmen take over a family's house to shoot the President from its window. A thriller in one place and one afternoon."
+ },
+ {
+  "slug": "house-on-haunted-hill",
+  "ar": "البيت على التلة المسكونة",
+  "en": "House on Haunted Hill",
+  "year": 1959,
+  "genres": [
+   "رعب"
+  ],
+  "syn": "مليونير يدعو خمسة غرباء إلى بيت مسكون ويعرض عليهم مالاً مقابل ليلة واحدة فيه.",
+  "runtime": 75,
+  "archiveId": "house_on_haunted_hill_ipod",
+  "itemUrl": "https://archive.org/details/house_on_haunted_hill_ipod",
+  "poster": "posters/house-on-haunted-hill.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 317341899,
+    "url": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill_512kb.mp4"
+   },
+   {
+    "label": "عالي",
+    "size": 843645455,
+    "url": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4"
+   }
+  ],
+  "synEn": "A millionaire invites five strangers to a haunted house and offers them money to last one night inside."
+ },
+ {
+  "slug": "plan-9",
+  "ar": "الخطة 9 من الفضاء الخارجي",
+  "en": "Plan 9 from Outer Space",
+  "year": 1959,
+  "genres": [
+   "خيال علمي",
+   "رعب"
+  ],
+  "syn": "فضائيون يوقظون الموتى ليمنعوا البشر من تدمير الكون. فيلم إد وود الذي اشتهر كأسوأ فيلم في التاريخ، ومحبوب لهذا السبب بالضبط.",
+  "runtime": 79,
+  "archiveId": "plan-9-from-outer-space_202009",
+  "itemUrl": "https://archive.org/details/plan-9-from-outer-space_202009",
+  "poster": "posters/plan-9.jpg",
+  "posterDims": [
+   180,
+   102
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 773495003,
+    "url": "https://archive.org/download/plan-9-from-outer-space_202009/Plan%209%20from%20Outer%20Space.mp4"
+   }
+  ],
+  "synEn": "Aliens wake the dead to stop humanity from destroying the universe. Ed Wood's film, famous as the worst ever made and loved for it."
+ },
+ {
+  "slug": "little-shop-of-horrors",
+  "ar": "دكان الرعب الصغير",
+  "en": "The Little Shop of Horrors",
+  "year": 1960,
+  "genres": [
+   "كوميديا",
+   "رعب"
+  ],
+  "syn": "بائع زهور غريب يربّي نبتة تأكل البشر في دكان صغير. كوميديا سوداء من إنتاج روجر كورمان، وفيها ظهور مبكر لجاك نيكلسون.",
+  "runtime": 73,
+  "archiveId": "Little_ShopOf_Horrors.avi",
+  "itemUrl": "https://archive.org/details/Little_ShopOf_Horrors.avi",
+  "poster": "posters/little-shop-of-horrors.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 315799774,
+    "url": "https://archive.org/download/Little_ShopOf_Horrors.avi/The_Little_Shop_of_Horrors_512kb.mp4"
+   }
+  ],
+  "synEn": "An odd flower-shop clerk raises a plant that eats people. Roger Corman's black comedy, with an early Jack Nicholson role."
+ },
+ {
+  "slug": "carnival-of-souls",
+  "ar": "كرنفال الأرواح",
+  "en": "Carnival of Souls",
+  "year": 1962,
+  "genres": [
+   "رعب"
+  ],
+  "syn": "امرأة تنجو من حادث سيارة فتجد نفسها في مدينة صغيرة مهجورة تطاردها أشباح. رعب جوّي مستقل صار كلاسيكياً.",
+  "runtime": 83,
+  "archiveId": "CarnivalofSouls",
+  "itemUrl": "https://archive.org/details/CarnivalofSouls",
+  "poster": "posters/carnival-of-souls.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 361757810,
+    "url": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls_512kb.mp4"
+   }
+  ],
+  "synEn": "A woman survives a car crash and finds herself in an abandoned town, followed by ghosts. An independent horror film that became a cult classic."
+ },
+ {
+  "slug": "charade",
+  "ar": "شاراد",
+  "en": "Charade",
+  "year": 1963,
+  "genres": [
+   "إثارة",
+   "كوميديا"
+  ],
+  "syn": "امرأة تصبح أرملة فتجد نفسها بين أربعة رجال يبحثون عن ثروة زوجها المقتول. إثارة خفيفة مع كاري غرانت وأودري هيبورن.",
+  "runtime": 113,
+  "archiveId": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+  "itemUrl": "https://archive.org/details/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+  "poster": "posters/charade.jpg",
+  "posterDims": [
+   180,
+   102
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 424901742,
+    "url": "https://archive.org/download/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie/Charade_READY.mp4"
+   }
+  ],
+  "synEn": "A widow discovers four men hunting the fortune her murdered husband stole. A light thriller with Cary Grant and Audrey Hepburn."
+ },
+ {
+  "slug": "last-man-on-earth",
+  "ar": "آخر رجل على الأرض",
+  "en": "The Last Man on Earth",
+  "year": 1964,
+  "genres": [
+   "رعب",
+   "خيال علمي"
+  ],
+  "syn": "وباء يحوّل البشر إلى مصاصي دماء، ورجل واحد يحاول النجاة نهاراً ومقاومتهم ليلاً. أول اقتباس لرواية أنا أسطورة.",
+  "runtime": 87,
+  "archiveId": "TheLastManOnEarth1964_201808",
+  "itemUrl": "https://archive.org/details/TheLastManOnEarth1964_201808",
+  "poster": "posters/last-man-on-earth.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 541897119,
+    "url": "https://archive.org/download/TheLastManOnEarth1964_201808/The%20Last%20Man%20on%20Earth%20%281964%29.mp4"
+   }
+  ],
+  "synEn": "A plague turns people into vampire-like creatures and one man survives by day and fights them by night. The first film of I Am Legend."
+ },
+ {
+  "slug": "santa-claus-martians",
+  "ar": "بابا نويل يغزو المريخ",
+  "en": "Santa Claus Conquers the Martians",
+  "year": 1964,
+  "genres": [
+   "خيال علمي",
+   "كوميديا"
+  ],
+  "syn": "مريخيون يخطفون بابا نويل ليجلب الفرح لأطفال كوكبهم. فيلم كالت اشتهر بسوء تنفيذه وبمحبته في الوقت نفسه.",
+  "runtime": 81,
+  "archiveId": "SantaClausConquerstheMartians1964",
+  "itemUrl": "https://archive.org/details/SantaClausConquerstheMartians1964",
+  "poster": "posters/santa-claus-martians.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 476702930,
+    "url": "https://archive.org/download/SantaClausConquerstheMartians1964/SantaClausConquerstheMartians1964.mp4"
+   }
+  ],
+  "synEn": "Martians kidnap Santa Claus to bring joy to their planet's children. A cult film famous for how badly it was made, and loved for exactly that."
+ },
+ {
+  "slug": "night-of-the-living-dead",
+  "ar": "ليلة الموتى الأحياء",
+  "en": "Night of the Living Dead",
+  "year": 1968,
+  "genres": [
+   "رعب"
+  ],
+  "syn": "غرباء يتحصنون في بيت ريفي بعد أن يبدأ الموتى في النهوض من قبورهم وأكل الأحياء. الفيلم الذي صنع شكل فيلم الزومبي الحديث، بميزانية صغيرة وبعيداً عن هوليوود.",
+  "runtime": 96,
+  "archiveId": "Night.Of.The.Living.Dead_1080p",
+  "itemUrl": "https://archive.org/details/Night.Of.The.Living.Dead_1080p",
+  "poster": "posters/night-of-the-living-dead.jpg",
+  "posterDims": [
+   180,
+   124
+  ],
+  "variants": [
+   {
+    "label": "اقتصادي",
+    "size": 333938666,
+    "url": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_DVD5_512kb.mp4"
+   },
+   {
+    "label": "عالي",
+    "size": 1862510336,
+    "url": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_PS3.mp4"
+   }
+  ],
+  "synEn": "Strangers barricade themselves in a farmhouse as the dead rise and start eating the living. The low-budget film that invented the modern zombie movie."
+ }
+]
