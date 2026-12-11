@@ -121,7 +121,7 @@
       ['#/settings', 'gear', t('settings')]
     ];
     document.getElementById('tabbar').innerHTML = tabs.map(function (x) {
-      return '<a href="' + x[0] + '"' + (active === x[1] ? ' aria-current="page"' : '') + '>' + ICON[x[2]] + '<span>' + esc(x[3]) + '</span></a>';
+      return '<a href="' + x[0] + '"' + (active === x[1] ? ' aria-current="page"' : '') + '>' + ICON[x[1]] + '<span>' + esc(x[2]) + '</span></a>';
     }).join('');
   }
   function topbar(inner) { document.getElementById('topbar').innerHTML = inner; }
@@ -246,6 +246,7 @@
     topbar(backBar(title(f)));
     document.getElementById('view').innerHTML =
       '<div class="player"><video id="v" controls playsinline preload="metadata" poster="' + poster(f) + '" src="' + v.url + '"></video>' +
+      '<button class="bigplay" id="bigplay" aria-label="' + esc(t('watchNow')) + '">' + ICON.play + '</button>' +
       '<div class="ptitle"><div class="t">' + esc(title(f)) + '</div><a class="iconbtn" href="' + f.itemUrl + '" target="_blank" rel="noopener" aria-label="' + esc(t('openArchive')) + '">' + ICON.ext + '</a></div></div>' +
       '<div id="resumeBar"></div>' +
       '<div class="pinfo">' + esc(title(f)) + ' · ' + f.year + ' · ' + f.runtime + ' ' + esc(t('min')) + ' · ' + esc(v.label === 'عالي' ? t('high') : t('low')) +
@@ -253,6 +254,12 @@
     renderTabs('home');
     wireBack();
     var video = document.getElementById('v');
+    var bp = document.getElementById('bigplay');
+    if (bp) {
+      bp.onclick = function () { video.play().catch(function () { }); };
+      video.addEventListener('play', function () { bp.classList.add('gone'); });
+      video.addEventListener('pause', function () { if (!video.ended) bp.classList.remove('gone'); });
+    }
     var saved = getPos(f.slug);
     var lastSave = 0;
     pushHistory(f);
