@@ -488,7 +488,7 @@
     document.documentElement.lang = S.lang;
     document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('view').innerHTML = '<div class="spinner"></div>';
-    fetch('catalog.json').then(function (r) { return r.json(); }).then(function (data) {
+    fetch('catalog.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (data) {
       S.cat = data;
       data.forEach(function (f) { S.bySlug[f.slug] = f; });
       route();
