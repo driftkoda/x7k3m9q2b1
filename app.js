@@ -53,7 +53,7 @@
   var GENRE_EN = { 'رعب': 'Horror', 'نوار': 'Noir', 'صامت': 'Silent', 'خيال علمي': 'Sci-Fi', 'كوميديا': 'Comedy',
     'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller', 'غربي': 'Western', 'جريمة': 'Crime' };
   var CHANNEL = 'https://www.youtube.com/@ikhtifa';
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
 
   var S = {
     lang: 'ar', quality: 'low', filter: 'all', q: '',
@@ -179,7 +179,7 @@
     var pct = p && p.d ? Math.min(100, Math.round(100 * p.t / p.d)) : 0;
     return '<a class="card" href="#/f/' + f.slug + '">' +
       '<div class="thumb">' + (poster(f) ? '<img loading="lazy" src="' + poster(f) + '" alt="' + esc(title(f)) + '">' : cssPoster(f)) +
-      '<span class="badge">' + esc(genreName(f.genres[0])) + '</span>' +
+      (poster(f) ? '<span class="badge">' + esc(genreName(f.genres[0])) + '</span>' : '') +
       (pct > 1 ? '<div class="prog"><i style="width:' + pct + '%"></i></div>' : '') + '</div>' +
       '<div class="meta"><div class="t">' + esc(title(f)) + '</div><div class="y"><span>' + f.year + '</span><span>·</span><span>' + f.runtime + ' ' + esc(t('min')) + '</span></div></div>' +
       '</a>';
