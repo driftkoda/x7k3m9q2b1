@@ -23,7 +23,8 @@
       offline: 'تحتاج اتصالاً بالإنترنت لتشغيل الفيلم', playError: 'تعذّر تشغيل الفيلم. جرّب الجودة الأخرى أو افتحه على أرشيف الإنترنت.',
       tryOther: 'جرّب الجودة الأخرى', openArchive: 'افتح على أرشيف الإنترنت',
       low: 'اقتصادي', high: 'عالي', langAr: 'العربية', langEn: 'English',
-      version: 'الإصدار', allFilms: 'كل الأفلام', results: 'النتائج'
+      version: 'الإصدار', allFilms: 'كل الأفلام', results: 'النتائج',
+      azAll: 'من أ إلى ي', more: 'شوف المزيد', letter: 'حرف', filmsInLetter: 'فيلم يبدأ بهذا الحرف'
     },
     en: {
       app: 'Shasha', home: 'Home', search: 'Search', mylinks: 'My links', settings: 'Settings',
@@ -45,11 +46,12 @@
       offline: 'You need a connection to play the film', playError: 'This film would not play. Try the other quality or open it on the Internet Archive.',
       tryOther: 'Try the other quality', openArchive: 'Open on Internet Archive',
       low: 'Data saver', high: 'High', langAr: 'العربية', langEn: 'English',
-      version: 'Version', allFilms: 'All films', results: 'Results'
+      version: 'Version', allFilms: 'All films', results: 'Results',
+      azAll: 'A to Z', more: 'Show more', letter: 'Letter', filmsInLetter: 'films starting with this letter'
     }
   };
   var GENRE_EN = { 'رعب': 'Horror', 'نوار': 'Noir', 'صامت': 'Silent', 'خيال علمي': 'Sci-Fi', 'كوميديا': 'Comedy',
-    'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller' };
+    'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller', 'غربي': 'Western', 'جريمة': 'Crime' };
   var CHANNEL = 'https://www.youtube.com/@ikhtifa';
   var VERSION = '1.0.0';
 
@@ -138,11 +140,45 @@
     if (b) b.onclick = function () { if (history.length > 1) history.back(); else location.hash = '#/'; };
   }
 
+
+  var ACCENT = { 'رعب': '#a33a33', 'نوار': '#8a6f45', 'صامت': '#5f6d7e', 'خيال علمي': '#2b6f8f',
+    'كوميديا': '#b07f1e', 'دراما': '#7b4a70', 'مغامرة': '#357a58', 'وثائقي': '#4d6272',
+    'رسوم متحركة': '#b0631f', 'إثارة': '#8a3556', 'غربي': '#8a5a38', 'جريمة': '#556070' };
+  var LETTERS = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+  var HOME_LIMIT = 60, PAGE = 48;
+  function idxLetter(f) {
+    var s = (title(f) || '').trim();
+    if (/^[A-Za-z0-9]/.test(s)) return 'EN';
+    s = s.replace(/^ال/, '');
+    var ch = s.charAt(0);
+    var m = { '\u0623': '\u0627', '\u0625': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627', '\u0629': '\u062a', '\u0649': '\u064a' };
+    return m[ch] || ch;
+  }
+  function letterCounts() {
+    var c = {};
+    S.cat.forEach(function (f) { var L = idxLetter(f); c[L] = (c[L] || 0) + 1; });
+    return c;
+  }
+  function letterStrip() {
+    var counts = letterCounts();
+    var html = '<div class="azbar"><a class="azbtn" href="#/az">' + esc(t('azAll')) + '</a>';
+    LETTERS.split('').forEach(function (c) { if (counts[c]) html += '<a class="azl" href="#/a/' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; });
+    if (counts['EN']) html += '<a class="azl" href="#/a/EN">EN</a>';
+    return html + '</div>';
+  }
+
+  function cssPoster(f) {
+    var acc = ACCENT[f.genres[0]] || '#3a4756';
+    return '<div class="cp" style="--acc:' + acc + '">' +
+      '<span class="cp-g">' + esc(genreName(f.genres[0])) + '</span>' +
+      '<span class="cp-t">' + esc(title(f)) + '</span>' +
+      '<span class="cp-y">' + f.year + '</span></div>';
+  }
   function card(f) {
     var p = getPos(f.slug);
     var pct = p && p.d ? Math.min(100, Math.round(100 * p.t / p.d)) : 0;
     return '<a class="card" href="#/f/' + f.slug + '">' +
-      '<div class="thumb">' + (poster(f) ? '<img loading="lazy" src="' + poster(f) + '" alt="' + esc(title(f)) + '">' : '') +
+      '<div class="thumb">' + (poster(f) ? '<img loading="lazy" src="' + poster(f) + '" alt="' + esc(title(f)) + '">' : cssPoster(f)) +
       '<span class="badge">' + esc(genreName(f.genres[0])) + '</span>' +
       (pct > 1 ? '<div class="prog"><i style="width:' + pct + '%"></i></div>' : '') + '</div>' +
       '<div class="meta"><div class="t">' + esc(title(f)) + '</div><div class="y"><span>' + f.year + '</span><span>·</span><span>' + f.runtime + ' ' + esc(t('min')) + '</span></div></div>' +
@@ -177,7 +213,9 @@
         }).join('') + '</div></div>';
     }
     html += '<div class="chips" id="chips">' + chips.join('') + '</div>';
-    html += '<div class="section"><div class="section-head"><h2>' + esc(S.filter === 'all' ? t('allFilms') : genreName(S.filter)) + '</h2><span class="count">' + filtered.length + ' ' + esc(t('films')) + '</span></div><div class="grid">' + filtered.map(card).join('') + '</div></div>';
+    html += letterStrip();
+    html += '<div class="section"><div class="section-head"><h2>' + esc(S.filter === 'all' ? t('allFilms') : genreName(S.filter)) + '</h2><span class="count">' + filtered.length + ' ' + esc(t('films')) + '</span></div><div class="grid" id="homegrid">' + filtered.slice(0, HOME_LIMIT).map(card).join('') + '</div>' +
+      (filtered.length > HOME_LIMIT ? '<button class="btn ghost block" id="moreHome" style="margin-top:14px">' + esc(t('more')) + ' (' + (filtered.length - HOME_LIMIT) + ')</button>' : '') + '</div>';
     html += '<div class="section"><a href="' + CHANNEL + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)">' +
       '<span style="width:38px;height:38px;border-radius:11px;background:linear-gradient(160deg,#1c2534,#0f151e);border:1px solid var(--line2);display:grid;place-items:center;flex:0 0 auto">' + ICON.play + '</span>' +
       '<span style="min-width:0"><span style="display:block;font-size:14px;font-weight:800">' + esc(t('channel')) + '</span><span style="display:block;font-size:12px;color:var(--muted2)">' + esc(t('channelSub')) + ' · youtube.com/@ikhtifa</span></span>' +
@@ -189,6 +227,13 @@
       var b = e.target.closest('.chip'); if (!b) return;
       S.filter = b.getAttribute('data-g'); viewHome(); window.scrollTo(0, 0);
     });
+    var mh = document.getElementById('moreHome');
+    if (mh) mh.onclick = function () {
+      var g = document.getElementById('homegrid');
+      var from = g.children.length;
+      g.insertAdjacentHTML('beforeend', filtered.slice(from, from + HOME_LIMIT).map(card).join(''));
+      if (g.children.length >= filtered.length) mh.remove(); else mh.textContent = t('more') + ' (' + (filtered.length - g.children.length) + ')';
+    };
   }
 
   function viewSearch() {
@@ -389,6 +434,39 @@
     wireBack();
   }
 
+
+  function viewAZ() {
+    topbar(backBar(t('azAll')));
+    var counts = letterCounts();
+    var html = '<div class="section" style="margin-top:14px"><div class="section-head"><h2>' + esc(t('azAll')) + '</h2><span class="count">' + S.cat.length + ' ' + esc(t('films')) + '</span></div><div class="azgrid">';
+    LETTERS.split('').forEach(function (c) {
+      if (counts[c]) html += '<a class="aztile" href="#/a/' + encodeURIComponent(c) + '"><span class="l">' + esc(c) + '</span><span class="n">' + counts[c] + '</span></a>';
+    });
+    if (counts['EN']) html += '<a class="aztile" href="#/a/EN"><span class="l">EN</span><span class="n">' + counts['EN'] + '</span></a>';
+    html += '</div></div>';
+    document.getElementById('view').innerHTML = html;
+    renderTabs('home');
+    wireBack();
+  }
+
+  function viewLetter(L) {
+    var list = S.cat.filter(function (f) { return idxLetter(f) === L; });
+    list.sort(function (a, b) { return title(a).localeCompare(title(b), 'ar'); });
+    topbar(backBar(L === 'EN' ? 'A-Z' : t('letter') + ' ' + L));
+    var shown = PAGE;
+    document.getElementById('view').innerHTML = '<div class="section" style="margin-top:14px"><div class="section-head"><h2>' + esc(L === 'EN' ? 'A-Z' : L) + '</h2><span class="count">' + list.length + ' ' + esc(t('films')) + '</span></div><div class="grid" id="lgrid"></div><button class="btn ghost block" id="moreL" style="margin-top:14px"></button></div>';
+    renderTabs('home');
+    wireBack();
+    var grid = document.getElementById('lgrid'), btn = document.getElementById('moreL');
+    function paint() {
+      grid.innerHTML = list.slice(0, shown).map(card).join('');
+      if (list.length > shown) { btn.style.display = ''; btn.textContent = t('more') + ' (' + (list.length - shown) + ')'; }
+      else { btn.style.display = 'none'; }
+    }
+    btn.onclick = function () { shown += PAGE; paint(); };
+    paint();
+  }
+
   function route() {
     var h = location.hash.replace(/^#/, '') || '/';
     var parts = h.split('/').filter(Boolean);
@@ -397,6 +475,8 @@
     if (parts[0] === 'f' && parts[1]) return viewDetail(parts[1]);
     if (parts[0] === 'p' && parts[1]) return viewPlayer(parts[1]);
     if (parts[0] === 'l' && parts[1]) return viewUserLink(parts[1]);
+    if (parts[0] === 'az') return viewAZ();
+    if (parts[0] === 'a' && parts[1]) return viewLetter(decodeURIComponent(parts[1]));
     if (parts[0] === 'settings') return viewSettings();
     if (parts[0] === 'links') return viewLinks();
     if (parts[0] === 'search') return viewSearch();
