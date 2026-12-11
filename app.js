@@ -57,7 +57,7 @@
   var GENRE_EN = { 'رعب': 'Horror', 'نوار': 'Noir', 'صامت': 'Silent', 'خيال علمي': 'Sci-Fi', 'كوميديا': 'Comedy',
     'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller', 'غربي': 'Western', 'جريمة': 'Crime' };
   var CHANNEL = 'https://www.youtube.com/@ikhtifa';
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
 
   var S = {
     lang: 'ar', quality: 'low', filter: 'all', q: '',

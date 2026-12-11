@@ -85,6 +85,10 @@ img{display:block}
   display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .cp-y{position:relative;font-size:10.5px;color:rgba(255,255,255,.66);margin-top:4px}
 
+.rowi>svg{width:18px;height:18px;flex:0 0 18px;fill:var(--gold);stroke:none}
+.rowi>span{min-width:0}
+a.rowi:active{background:var(--surface2)}
+
 /* A-Z */
 .azbar{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .azbar::-webkit-scrollbar{display:none}
