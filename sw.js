@@ -1,4 +1,4 @@
-var CACHE = 'shasha-v1.0.0';
+var CACHE = 'shasha-v1.0.2';
 var SHELL = ['./', './index.html', './styles.css', './app.js', './catalog.json', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
@@ -13,7 +13,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== location.origin) return; // never touch archive.org streams
+  if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).catch(function () { return caches.match('./index.html'); }));
     return;
@@ -28,5 +28,9 @@ self.addEventListener('fetch', function (e) {
     }));
     return;
   }
-  e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req); }));
+  e.respondWith(fetch(req).then(function (res) {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    return res;
+  }).catch(function () { return caches.match(req); }));
 });
