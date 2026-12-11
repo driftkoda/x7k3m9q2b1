@@ -53,7 +53,7 @@
   var GENRE_EN = { 'رعب': 'Horror', 'نوار': 'Noir', 'صامت': 'Silent', 'خيال علمي': 'Sci-Fi', 'كوميديا': 'Comedy',
     'دراما': 'Drama', 'مغامرة': 'Adventure', 'وثائقي': 'Documentary', 'رسوم متحركة': 'Animation', 'إثارة': 'Thriller', 'غربي': 'Western', 'جريمة': 'Crime' };
   var CHANNEL = 'https://www.youtube.com/@ikhtifa';
-  var VERSION = '1.1.3';
+  var VERSION = '1.1.4';
 
   var S = {
     lang: 'ar', quality: 'low', filter: 'all', q: '',
@@ -198,7 +198,7 @@
         return '<button class="chip" data-g="' + esc(g) + '" aria-pressed="' + (S.filter === g) + '">' + esc(genreName(g)) + '</button>';
       }));
     var filtered = S.filter === 'all' ? list : list.filter(function (f) { return f.genres.indexOf(S.filter) >= 0; });
-    filtered.sort(function (a, b) { return b.year - a.year; });
+    filtered.sort(function (a, b) { return (b.hot || 0) - (a.hot || 0) || (b.dl || 0) - (a.dl || 0); });
     var html = '';
     html += '<div class="hero">' + (poster(feat) ? '<img class="bg" src="' + poster(feat) + '" alt="">' : '') +
       '<div class="veil"></div><div class="inner"><div class="kicker">' + esc(t('featured')) + '</div>' +
@@ -209,7 +209,7 @@
       html += '<div class="section"><div class="section-head"><h2>' + esc(t('continueW')) + '</h2></div><div class="hrow">' +
         hist.map(function (f) {
           var p = getPos(f.slug); var pct = p && p.d ? Math.min(100, Math.round(100 * p.t / p.d)) : 0;
-          return '<a class="hcard" href="#/p/' + f.slug + '"><div class="thumb">' + (poster(f) ? '<img loading="lazy" src="' + poster(f) + '" alt="">' : '') +
+          return '<a class="hcard" href="#/p/' + f.slug + '"><div class="thumb">' + (poster(f) ? '<img loading="lazy" src="' + poster(f) + '" alt="">' : cssPoster(f)) +
             (pct ? '<div class="prog"><i style="width:' + pct + '%"></i></div>' : '') + '</div><div class="t">' + esc(title(f)) + '</div></a>';
         }).join('') + '</div></div>';
     }
